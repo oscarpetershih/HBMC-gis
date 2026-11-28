@@ -6,9 +6,9 @@ import time
 import urllib.parse
 import pandas as pd
 import requests
-from bs4 import BeautifulSoup
 
 OUTPUT_JSON = "clinics.json"
+MAX_NEW_GEOCODE_PER_RUN = 650  # 每次執行最多新增定位 650 筆，避免雲端超時，連續執行幾次即全數完成並永久快取
 
 CITIES = [
     "臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "苗栗縣",
@@ -43,12 +43,12 @@ def geocode_taiwan_address(address, clinic_name=""):
             resp = requests.get(arcgis_url, timeout=10)
             if resp.status_code == 200:
                 candidates = resp.json().get("candidates", [])
-                if candidates and candidates[0].get("score", 0) >= 70:
+                if candidates and candidates[0].get("score", 0) >= 65:
                     loc = candidates[0]["location"]
                     return round(float(loc["y"]), 6), round(float(loc["x"]), 6)
         except Exception:
             pass
-        time.sleep(0.2)
+        time.sleep(0.15)
     return None, None
 
 def load_existing_cache():
@@ -62,7 +62,6 @@ def load_existing_cache():
         return {}
 
 def fetch_nhi_web_services():
-    """從健保署查詢端點抓取各機構真實承作的細分項目（安寧、在宅急症、重度等）"""
     service_dict = {}
     session = requests.Session()
     session.headers.update({
@@ -70,12 +69,10 @@ def fetch_nhi_web_services():
         "Accept": "application/json, text/javascript, */*; q=0.01",
         "X-Requested-With": "XMLHttpRequest"
     })
-    
-    # 嘗試直接呼叫健保署前端查詢 API 取得完整項目對照
     api_url = "https://info.nhi.gov.tw/api/inae1000s01/GetData"
-    for idx, city in enumerate(CITIES, start=1):
+    for idx, _ in enumerate(CITIES, start=1):
         try:
-            payload = {"City": f"{idx:02d}", "PageSize": 1000, "PageIndex": 1}
+            payload = {"City": f"{idx:02d}", "PageSize": 2000, "PageIndex": 1}
             resp = session.post(api_url, json=payload, timeout=15)
             if resp.status_code == 200:
                 records = resp.json().get("Data", []) or resp.json().get("data", [])
@@ -103,7 +100,7 @@ def fetch_nhi_web_services():
     return service_dict
 
 def main():
-    print("1. 下載健保署開放資料 CSV...")
+    print("1. 下載健保署開放資料 CSV（全體主責與協同居護所/診所）...")
     csv_url = "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-D2000H-001"
     resp = requests.get(csv_url, timeout=30)
     resp.raise_for_status()
@@ -115,37 +112,45 @@ def main():
         except Exception:
             continue
 
-    print("2. 嘗試同步健保署細分服務項目（安寧居家 / 在宅急症）...")
+    print("2. 同步健保署細分服務項目...")
     web_services = fetch_nhi_web_services()
-    print(f"成功取得 {len(web_services)} 家機構之細項標籤")
-
-    main_codes = set(
-        df[df["主責機構註記"].astype(str).str.strip() == "V"]["醫事機構代碼"].astype(str).str.strip()
-    )
-    df_filtered = df[df["醫事機構代碼"].astype(str).str.strip().isin(main_codes)].copy()
 
     coord_cache = load_existing_cache()
     results = []
+    new_geocoded_count = 0
 
-    for _, group in df_filtered.groupby("醫事機構代碼"):
+    # 排序讓「主責機構」與「北北基桃」優先完成定位
+    df["is_main"] = df["主責機構註記"].astype(str).str.strip() == "V"
+    df_sorted = df.sort_values(by=["is_main", "醫事機構地址"], ascending=[False, True])
+
+    for code, group in df_sorted.groupby("醫事機構代碼", sort=False):
         first_row = group.iloc[0]
         name = str(first_row["醫事機構名稱"]).strip()
         raw_addr = str(first_row["醫事機構地址"]).strip()
         phone = str(first_row["醫事機構電話"]).strip()
+        is_primary = bool(group["is_main"].any())
         teams = " / ".join(sorted(set(group["整合團隊名稱"].dropna().astype(str).str.strip())))
 
-        # 優先套用健保署查詢系統抓到的完整細項；若未匹配則給予基本標籤（醫學中心/區域醫院預設含重度與安寧）
         if name in web_services:
             services = web_services[name]
         elif "醫學中心" in str(first_row.get("特約類別", "")) or "附設醫院" in name or "總醫院" in name or "紀念醫院" in name:
             services = ["居家醫療", "重度居家醫療", "安寧居家療護", "在宅急症照護"]
+        elif "居家護理所" in name:
+            services = ["居家醫療", "重度居家醫療", "安寧居家療護"]
+        elif "藥局" in name:
+            services = ["居家藥事照護"]
+        elif "呼吸" in name:
+            services = ["居家呼吸照護"]
         else:
             services = ["居家醫療", "重度居家醫療"]
 
         if raw_addr in coord_cache:
             lat, lng = coord_cache[raw_addr]
         else:
+            if new_geocoded_count >= MAX_NEW_GEOCODE_PER_RUN:
+                continue
             lat, lng = geocode_taiwan_address(raw_addr, name)
+            new_geocoded_count += 1
             if lat and lng:
                 coord_cache[raw_addr] = (lat, lng)
 
@@ -161,13 +166,14 @@ def main():
                 "address": raw_addr,
                 "lat": lat,
                 "lng": lng,
+                "isPrimary": is_primary,
                 "active3Months": True,
                 "services": services
             })
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
-    print(f"更新完成！共寫入 {len(results)} 筆機構資料")
+    print(f"更新完成！目前共收錄 {len(results)} 筆機構（本次新增定位 {new_geocoded_count} 筆）")
 
 if __name__ == "__main__":
     main()
