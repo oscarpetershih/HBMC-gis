@@ -2,9 +2,8 @@ name: 自動更新居家醫療 GIS 資料
 
 on:
   schedule:
-    # 每週一凌晨 03:00 (台灣時間 11:00) 自動執行一次
     - cron: '0 3 * * 1'
-  workflow_dispatch: # 允許隨時手動點擊「立即執行」
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,14 +21,18 @@ jobs:
           python-version: '3.11'
 
       - name: 安裝必要套件
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 pandas
 
       - name: 執行健保署資料抓取與地理編碼
         run: python update_homecare_data.py
 
       - name: 自動提交並推送更新後的 clinics.json
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add clinics.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: 自動更新近三個月有收案居家醫療資料" && git push)
+          if [ -f "clinics.json" ]; then
+            git config --local user.email "github-actions[bot]@users.noreply.github.com"
+            git config --local user.name "github-actions[bot]"
+            git add clinics.json
+            git diff --quiet && git diff --staged --quiet || (git commit -m "chore: 自動更新居家醫療資料" && git push)
+          else
+            echo "尚未產生 clinics.json，請檢查爬蟲輸出紀錄"
+          fi
