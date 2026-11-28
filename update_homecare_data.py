@@ -15,35 +15,41 @@ def clean_address(addr):
         chr(ord(c) - 0xFEE0) if 0xFF01 <= ord(c) <= 0xFF5E else (" " if ord(c) == 0x3000 else c)
         for c in str(addr)
     )
-    # 移除括號備註如（代表）、（地圖）
+    # 移除括號備註與樓層
     cleaned = re.sub(r"\(.*?\)", "", half).strip()
-    # 移除樓層資訊以提高地理編碼命中率（例如：4樓、1樓之2）
-    cleaned = re.sub(r"\d+樓.*$", "", cleaned).strip()
+    cleaned = re.sub(r"\d+樓.*$|B\d+.*$", "", cleaned).strip()
     return cleaned
 
-def geocode_address(address):
-    """雙重地理編碼：先查完整門牌，若無結果則退回查詢路名+鄉鎮市區，確保高命中率"""
+def geocode_taiwan_address(address, clinic_name=""):
+    """使用支援台灣中文門牌的高命中率地理編碼端點（無需 API Key）"""
     cleaned = clean_address(address)
-    headers = {"User-Agent": "TaiwanHomecareGIS/2.0 (hbmc-gis@example.com)"}
+    # 備用查詢字串：去掉巷弄，只保留到「路/街/段 + 號」
+    simplified = re.sub(r"\d+巷|\d+弄", "", cleaned).strip()
     
-    # 嘗試 1：完整地址
-    candidates = [cleaned]
-    # 嘗試 2：去掉「號」之後的細節，保留到路/街/段
-    road_only = re.sub(r"\d+巷.*|\d+弄.*|\d+號.*", "", cleaned).strip()
-    if road_only and road_only != cleaned:
-        candidates.append(road_only)
+    queries = [cleaned]
+    if simplified != cleaned:
+        queries.append(simplified)
+    if clinic_name:
+        queries.append(f"{clinic_name} {cleaned[:6]}")
 
-    for query in candidates:
-        url = f"https://nominatim.openstreetmap.org/search?format=json&q={urllib.parse.quote(query)}&countrycodes=tw&limit=1"
+    for q in queries:
+        # 端點 1：ArcGIS World Geocoding Service（對台灣中文門牌解析度極高，免費單筆查詢無需金鑰）
+        arcgis_url = (
+            "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates"
+            f"?f=json&SingleLine={urllib.parse.quote(q)}&countryCode=TWN&maxLocations=1"
+        )
         try:
-            resp = requests.get(url, headers=headers, timeout=10)
+            resp = requests.get(arcgis_url, timeout=10)
             if resp.status_code == 200:
                 data = resp.json()
-                if data:
-                    return float(data[0]["lat"]), float(data[0]["lon"])
+                candidates = data.get("candidates", [])
+                if candidates and candidates[0].get("score", 0) >= 70:
+                    loc = candidates[0]["location"]
+                    return round(float(loc["y"]), 6), round(float(loc["x"]), 6)
         except Exception:
             pass
-        time.sleep(1.05)
+        time.sleep(0.25)
+
     return None, None
 
 def load_existing_cache():
@@ -58,36 +64,42 @@ def load_existing_cache():
 
 def main():
     print("開始從健保署開放資料平台下載最新居家醫療名冊...")
-    # 健保署居家醫療照護整合計畫特約醫事機構官方開放資料 CSV
     csv_url = "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-D2000H-001"
     resp = requests.get(csv_url, timeout=30)
     resp.raise_for_status()
-    
-    df = pd.read_csv(io.BytesIO(resp.content))
-    print(f"成功下載原始資料，共 {len(df)} 筆紀錄")
 
-    # 篩選主責核心機構（主責機構註記 == 'V'），並依醫事機構代碼去重，同時整合其參與的所有團隊名稱
-    df_main = df[df["主責機構註記"] == "V"].copy()
-    
-    # 將同一家機構的多個團隊名稱合併顯示
-    team_map = df.groupby("醫事機構代碼")["整合團隊名稱"].apply(lambda x: " / ".join(sorted(set(x.dropna())))).to_dict()
+    # 自動偵測 UTF-8 或 Big5 編碼
+    for enc in ["utf-8-sig", "utf-8", "cp950"]:
+        try:
+            df = pd.read_csv(io.BytesIO(resp.content), encoding=enc)
+            break
+        except Exception:
+            continue
+
+    print(f"成功下載原始資料，共 {len(df)} 筆紀錄，欄位：{list(df.columns)}")
+
+    # 篩選主責核心機構（主責機構註記 == 'V'）
+    df_main = df[df["主責機構註記"].astype(str).str.strip() == "V"].copy()
+    team_map = df.groupby("醫事機構代碼")["整合團隊名稱"].apply(
+        lambda x: " / ".join(sorted(set(x.dropna().astype(str))))
+    ).to_dict()
     df_unique = df_main.drop_duplicates(subset=["醫事機構代碼"])
-    print(f"篩選出主責核心收案機構共 {len(df_unique)} 家，開始進行地理座標轉換...")
+    print(f"篩選出主責核心收案機構共 {len(df_unique)} 家，開始進行快速座標定位...")
 
     coord_cache = load_existing_cache()
     results = []
 
-    for idx, row in df_unique.iterrows():
-        code = str(row["醫事機構代碼"])
+    for _, row in df_unique.iterrows():
+        code = str(row["醫事機構代碼"]).strip()
         name = str(row["醫事機構名稱"]).strip()
         raw_addr = str(row["醫事機構地址"]).strip()
         phone = str(row["醫事機構電話"]).strip()
-        teams = team_map.get(code, str(row["整合團隊名稱"]))
+        teams = team_map.get(code, str(row["整合團隊名稱"]).strip())
 
         if raw_addr in coord_cache:
             lat, lng = coord_cache[raw_addr]
         else:
-            lat, lng = geocode_address(raw_addr)
+            lat, lng = geocode_taiwan_address(raw_addr, name)
             if lat and lng:
                 coord_cache[raw_addr] = (lat, lng)
 
@@ -109,7 +121,7 @@ def main():
                 "active3Months": True,
                 "services": ["居家醫療", "重度居家醫療"]
             })
-            if len(results) % 20 == 0:
+            if len(results) % 30 == 0:
                 print(f"已完成 {len(results)} 家機構座標定位...")
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
