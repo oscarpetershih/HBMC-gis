@@ -20,8 +20,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 安裝必要套件
-        run: pip install requests beautifulsoup4 pandas
+      - name: 安裝必要套件與無頭瀏覽器
+        run: |
+          pip install requests beautifulsoup4 pandas playwright
+          playwright install chromium
 
       - name: 執行健保署資料抓取與地理編碼
         run: python update_homecare_data.py
@@ -32,7 +34,8 @@ jobs:
             git config --local user.email "github-actions[bot]@users.noreply.github.com"
             git config --local user.name "github-actions[bot]"
             git add clinics.json
-            git diff --quiet && git diff --staged --quiet || (git commit -m "chore: 自動更新居家醫療資料" && git push)
+            git diff --quiet && git diff --staged --quiet || (git commit -m "chore: 自動更新居家醫療 GIS 資料" && git push)
           else
-            echo "尚未產生 clinics.json，請檢查爬蟲輸出紀錄"
+            echo "尚未產生 clinics.json"
+            exit 1
           fi
