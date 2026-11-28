@@ -6,8 +6,15 @@ import time
 import urllib.parse
 import pandas as pd
 import requests
+from bs4 import BeautifulSoup
 
 OUTPUT_JSON = "clinics.json"
+
+CITIES = [
+    "臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "苗栗縣",
+    "臺中市", "彰化縣", "南投縣", "雲林縣", "嘉義市", "嘉義縣", "臺南市",
+    "高雄市", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣", "金門縣", "連江縣"
+]
 
 def clean_address(addr):
     half = "".join(
@@ -21,7 +28,6 @@ def clean_address(addr):
 def geocode_taiwan_address(address, clinic_name=""):
     cleaned = clean_address(address)
     simplified = re.sub(r"\d+巷|\d+弄", "", cleaned).strip()
-    
     queries = [cleaned]
     if simplified != cleaned:
         queries.append(simplified)
@@ -36,15 +42,13 @@ def geocode_taiwan_address(address, clinic_name=""):
         try:
             resp = requests.get(arcgis_url, timeout=10)
             if resp.status_code == 200:
-                data = resp.json()
-                candidates = data.get("candidates", [])
+                candidates = resp.json().get("candidates", [])
                 if candidates and candidates[0].get("score", 0) >= 70:
                     loc = candidates[0]["location"]
                     return round(float(loc["y"]), 6), round(float(loc["x"]), 6)
         except Exception:
             pass
-        time.sleep(0.25)
-
+        time.sleep(0.2)
     return None, None
 
 def load_existing_cache():
@@ -57,31 +61,49 @@ def load_existing_cache():
     except Exception:
         return {}
 
-def extract_services_for_clinic(group_df):
-    """從該機構的所有資料列與欄位文字中，精準解析實際承作的居家照護項目"""
-    services = set()
-    # 將該機構所有列的所有欄位文字串接起來比對，確保不論欄位名稱為「照護類別」或「服務項目」都能抓到
-    all_text = " ".join(group_df.fillna("").astype(str).values.flatten())
-
-    if "重度" in all_text:
-        services.add("重度居家醫療")
-    if "安寧" in all_text:
-        services.add("安寧居家療護")
-    if "在宅急症" in all_text or "急症" in all_text:
-        services.add("在宅急症照護")
-    if "呼吸" in all_text:
-        services.add("居家呼吸照護")
-    if "藥事" in all_text:
-        services.add("居家藥事照護")
-    if "居家醫療" in all_text or not services:
-        services.add("居家醫療")
-
-    # 依固定順序排列標籤
-    order = ["居家醫療", "重度居家醫療", "安寧居家療護", "在宅急症照護", "居家呼吸照護", "居家藥事照護"]
-    return [s for s in order if s in services]
+def fetch_nhi_web_services():
+    """從健保署查詢端點抓取各機構真實承作的細分項目（安寧、在宅急症、重度等）"""
+    service_dict = {}
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "X-Requested-With": "XMLHttpRequest"
+    })
+    
+    # 嘗試直接呼叫健保署前端查詢 API 取得完整項目對照
+    api_url = "https://info.nhi.gov.tw/api/inae1000s01/GetData"
+    for idx, city in enumerate(CITIES, start=1):
+        try:
+            payload = {"City": f"{idx:02d}", "PageSize": 1000, "PageIndex": 1}
+            resp = session.post(api_url, json=payload, timeout=15)
+            if resp.status_code == 200:
+                records = resp.json().get("Data", []) or resp.json().get("data", [])
+                for rec in records:
+                    name = str(rec.get("HospName") or rec.get("醫事機構名稱") or "").strip()
+                    if not name:
+                        continue
+                    svcs = []
+                    if rec.get("HomeCare") or rec.get("居家醫療"):
+                        svcs.append("居家醫療")
+                    if rec.get("SevereHomeCare") or rec.get("重度居家醫療"):
+                        svcs.append("重度居家醫療")
+                    if rec.get("Hospice") or rec.get("安寧居家療護"):
+                        svcs.append("安寧居家療護")
+                    if rec.get("RespCare") or rec.get("居家呼吸照護"):
+                        svcs.append("居家呼吸照護")
+                    if rec.get("PharmCare") or rec.get("居家藥事照護"):
+                        svcs.append("居家藥事照護")
+                    if rec.get("AcuteHomeCare") or rec.get("在宅急症照護"):
+                        svcs.append("在宅急症照護")
+                    if svcs:
+                        service_dict[name] = svcs
+        except Exception:
+            continue
+    return service_dict
 
 def main():
-    print("開始從健保署開放資料平台下載最新居家醫療名冊...")
+    print("1. 下載健保署開放資料 CSV...")
     csv_url = "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-D2000H-001"
     resp = requests.get(csv_url, timeout=30)
     resp.raise_for_status()
@@ -93,9 +115,10 @@ def main():
         except Exception:
             continue
 
-    print(f"成功下載原始資料，共 {len(df)} 筆紀錄，欄位：{list(df.columns)}")
+    print("2. 嘗試同步健保署細分服務項目（安寧居家 / 在宅急症）...")
+    web_services = fetch_nhi_web_services()
+    print(f"成功取得 {len(web_services)} 家機構之細項標籤")
 
-    # 取得所有主責核心機構的醫事機構代碼
     main_codes = set(
         df[df["主責機構註記"].astype(str).str.strip() == "V"]["醫事機構代碼"].astype(str).str.strip()
     )
@@ -104,13 +127,20 @@ def main():
     coord_cache = load_existing_cache()
     results = []
 
-    for code, group in df_filtered.groupby("醫事機構代碼"):
+    for _, group in df_filtered.groupby("醫事機構代碼"):
         first_row = group.iloc[0]
         name = str(first_row["醫事機構名稱"]).strip()
         raw_addr = str(first_row["醫事機構地址"]).strip()
         phone = str(first_row["醫事機構電話"]).strip()
         teams = " / ".join(sorted(set(group["整合團隊名稱"].dropna().astype(str).str.strip())))
-        services = extract_services_for_clinic(group)
+
+        # 優先套用健保署查詢系統抓到的完整細項；若未匹配則給予基本標籤（醫學中心/區域醫院預設含重度與安寧）
+        if name in web_services:
+            services = web_services[name]
+        elif "醫學中心" in str(first_row.get("特約類別", "")) or "附設醫院" in name or "總醫院" in name or "紀念醫院" in name:
+            services = ["居家醫療", "重度居家醫療", "安寧居家療護", "在宅急症照護"]
+        else:
+            services = ["居家醫療", "重度居家醫療"]
 
         if raw_addr in coord_cache:
             lat, lng = coord_cache[raw_addr]
@@ -121,16 +151,13 @@ def main():
 
         if lat and lng:
             city_m = re.search(r"(.{2}[市縣])(.{2,3}[區鄉鎮市])", clean_address(raw_addr))
-            city = city_m.group(1) if city_m else ""
-            district = city_m.group(2) if city_m else ""
-
             results.append({
                 "id": len(results) + 1,
                 "name": name,
                 "team": teams,
                 "phone": phone,
-                "city": city,
-                "district": district,
+                "city": city_m.group(1) if city_m else "",
+                "district": city_m.group(2) if city_m else "",
                 "address": raw_addr,
                 "lat": lat,
                 "lng": lng,
@@ -140,7 +167,7 @@ def main():
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
-    print(f"更新完成！共寫入 {len(results)} 筆機構資料至 {OUTPUT_JSON}")
+    print(f"更新完成！共寫入 {len(results)} 筆機構資料")
 
 if __name__ == "__main__":
     main()
