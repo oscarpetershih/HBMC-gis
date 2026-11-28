@@ -10,20 +10,16 @@ import requests
 OUTPUT_JSON = "clinics.json"
 
 def clean_address(addr):
-    # 全形轉半形
     half = "".join(
         chr(ord(c) - 0xFEE0) if 0xFF01 <= ord(c) <= 0xFF5E else (" " if ord(c) == 0x3000 else c)
         for c in str(addr)
     )
-    # 移除括號備註與樓層
     cleaned = re.sub(r"\(.*?\)", "", half).strip()
     cleaned = re.sub(r"\d+樓.*$|B\d+.*$", "", cleaned).strip()
     return cleaned
 
 def geocode_taiwan_address(address, clinic_name=""):
-    """使用支援台灣中文門牌的高命中率地理編碼端點（無需 API Key）"""
     cleaned = clean_address(address)
-    # 備用查詢字串：去掉巷弄，只保留到「路/街/段 + 號」
     simplified = re.sub(r"\d+巷|\d+弄", "", cleaned).strip()
     
     queries = [cleaned]
@@ -33,7 +29,6 @@ def geocode_taiwan_address(address, clinic_name=""):
         queries.append(f"{clinic_name} {cleaned[:6]}")
 
     for q in queries:
-        # 端點 1：ArcGIS World Geocoding Service（對台灣中文門牌解析度極高，免費單筆查詢無需金鑰）
         arcgis_url = (
             "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates"
             f"?f=json&SingleLine={urllib.parse.quote(q)}&countryCode=TWN&maxLocations=1"
@@ -62,13 +57,35 @@ def load_existing_cache():
     except Exception:
         return {}
 
+def extract_services_for_clinic(group_df):
+    """從該機構的所有資料列與欄位文字中，精準解析實際承作的居家照護項目"""
+    services = set()
+    # 將該機構所有列的所有欄位文字串接起來比對，確保不論欄位名稱為「照護類別」或「服務項目」都能抓到
+    all_text = " ".join(group_df.fillna("").astype(str).values.flatten())
+
+    if "重度" in all_text:
+        services.add("重度居家醫療")
+    if "安寧" in all_text:
+        services.add("安寧居家療護")
+    if "在宅急症" in all_text or "急症" in all_text:
+        services.add("在宅急症照護")
+    if "呼吸" in all_text:
+        services.add("居家呼吸照護")
+    if "藥事" in all_text:
+        services.add("居家藥事照護")
+    if "居家醫療" in all_text or not services:
+        services.add("居家醫療")
+
+    # 依固定順序排列標籤
+    order = ["居家醫療", "重度居家醫療", "安寧居家療護", "在宅急症照護", "居家呼吸照護", "居家藥事照護"]
+    return [s for s in order if s in services]
+
 def main():
     print("開始從健保署開放資料平台下載最新居家醫療名冊...")
     csv_url = "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-D2000H-001"
     resp = requests.get(csv_url, timeout=30)
     resp.raise_for_status()
 
-    # 自動偵測 UTF-8 或 Big5 編碼
     for enc in ["utf-8-sig", "utf-8", "cp950"]:
         try:
             df = pd.read_csv(io.BytesIO(resp.content), encoding=enc)
@@ -78,23 +95,22 @@ def main():
 
     print(f"成功下載原始資料，共 {len(df)} 筆紀錄，欄位：{list(df.columns)}")
 
-    # 篩選主責核心機構（主責機構註記 == 'V'）
-    df_main = df[df["主責機構註記"].astype(str).str.strip() == "V"].copy()
-    team_map = df.groupby("醫事機構代碼")["整合團隊名稱"].apply(
-        lambda x: " / ".join(sorted(set(x.dropna().astype(str))))
-    ).to_dict()
-    df_unique = df_main.drop_duplicates(subset=["醫事機構代碼"])
-    print(f"篩選出主責核心收案機構共 {len(df_unique)} 家，開始進行快速座標定位...")
+    # 取得所有主責核心機構的醫事機構代碼
+    main_codes = set(
+        df[df["主責機構註記"].astype(str).str.strip() == "V"]["醫事機構代碼"].astype(str).str.strip()
+    )
+    df_filtered = df[df["醫事機構代碼"].astype(str).str.strip().isin(main_codes)].copy()
 
     coord_cache = load_existing_cache()
     results = []
 
-    for _, row in df_unique.iterrows():
-        code = str(row["醫事機構代碼"]).strip()
-        name = str(row["醫事機構名稱"]).strip()
-        raw_addr = str(row["醫事機構地址"]).strip()
-        phone = str(row["醫事機構電話"]).strip()
-        teams = team_map.get(code, str(row["整合團隊名稱"]).strip())
+    for code, group in df_filtered.groupby("醫事機構代碼"):
+        first_row = group.iloc[0]
+        name = str(first_row["醫事機構名稱"]).strip()
+        raw_addr = str(first_row["醫事機構地址"]).strip()
+        phone = str(first_row["醫事機構電話"]).strip()
+        teams = " / ".join(sorted(set(group["整合團隊名稱"].dropna().astype(str).str.strip())))
+        services = extract_services_for_clinic(group)
 
         if raw_addr in coord_cache:
             lat, lng = coord_cache[raw_addr]
@@ -119,14 +135,12 @@ def main():
                 "lat": lat,
                 "lng": lng,
                 "active3Months": True,
-                "services": ["居家醫療", "重度居家醫療"]
+                "services": services
             })
-            if len(results) % 30 == 0:
-                print(f"已完成 {len(results)} 家機構座標定位...")
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
-    print(f"更新完成！共成功寫入 {len(results)} 筆機構資料至 {OUTPUT_JSON}")
+    print(f"更新完成！共寫入 {len(results)} 筆機構資料至 {OUTPUT_JSON}")
 
 if __name__ == "__main__":
     main()
