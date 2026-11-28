@@ -48302,5 +48302,1842 @@
       "居家醫療",
       "重度居家醫療"
     ]
+  },
+  {
+    "id": 2837,
+    "name": "陳耀平外婦產科診所",
+    "team": "義大醫院居家醫療整合照護團隊",
+    "phone": "(07)6912377",
+    "city": "高雄市",
+    "district": "永安區",
+    "address": "高雄市永安區永安里忠孝街６８號",
+    "lat": 22.817763,
+    "lng": 120.222501,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2838,
+    "name": "富田森林診所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6992189",
+    "city": "高雄市",
+    "district": "湖內區",
+    "address": "高雄市湖內區中正路一段１６９號１樓",
+    "lat": 22.909754,
+    "lng": 120.223451,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2839,
+    "name": "健康湖內診所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6998699",
+    "city": "高雄市",
+    "district": "湖內區",
+    "address": "高雄市湖內區保生路１６８號１樓",
+    "lat": 22.907246,
+    "lng": 120.222363,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2840,
+    "name": "永健診所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6997406",
+    "city": "高雄市",
+    "district": "湖內區",
+    "address": "高雄市湖內區太爺里中正路一段３０號",
+    "lat": 22.909623,
+    "lng": 120.22617,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2841,
+    "name": "燕巢家庭診所",
+    "team": "義大醫院居家醫療整合照護團隊",
+    "phone": "(07)6161810",
+    "city": "高雄市",
+    "district": "燕巢區",
+    "address": "高雄市燕巢區南燕里中興路１６號",
+    "lat": 22.792626,
+    "lng": 120.361838,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2842,
+    "name": "高雄市燕巢區衛生所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6161148",
+    "city": "高雄市",
+    "district": "燕巢區",
+    "address": "高雄市燕巢區南燕里中興路２號",
+    "lat": 22.79301,
+    "lng": 120.3617,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2843,
+    "name": "義大醫療財團法人義大癌治療醫院",
+    "team": "國軍左營醫院 / 義大醫院居家醫療整合照護團隊",
+    "phone": "(07)6150022",
+    "city": "高雄市",
+    "district": "燕巢區",
+    "address": "高雄市燕巢區角宿里義大路２１號Ｂ２－１０樓",
+    "lat": 22.765942,
+    "lng": 120.365595,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2844,
+    "name": "高雄市田寮區衛生所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6361504",
+    "city": "高雄市",
+    "district": "田寮區",
+    "address": "高雄市田寮區南安里崗北路３２號",
+    "lat": 22.872991,
+    "lng": 120.359276,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2845,
+    "name": "高雄市甲仙區衛生所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6751029",
+    "city": "高雄市",
+    "district": "甲仙區",
+    "address": "高雄市甲仙區和安里中山路５２號",
+    "lat": 23.083956,
+    "lng": 120.587451,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2846,
+    "name": "易安診所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6751012",
+    "city": "高雄市",
+    "district": "甲仙區",
+    "address": "高雄市甲仙區林森路９９號１樓",
+    "lat": 23.082496,
+    "lng": 120.587185,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2847,
+    "name": "鴻進中醫診所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6817255",
+    "city": "高雄市",
+    "district": "美濃區",
+    "address": "高雄市美濃區中山路１段３５７號１樓",
+    "lat": 22.90205,
+    "lng": 120.53247,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2848,
+    "name": "美滿診所",
+    "team": "旗山區居家醫療照護團隊 / 義大醫院居家醫療整合照護團隊",
+    "phone": "(07)6810432",
+    "city": "高雄市",
+    "district": "美濃區",
+    "address": "高雄市美濃區泰安路２４７號１樓",
+    "lat": 22.90296,
+    "lng": 120.54319,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2849,
+    "name": "高雄市美濃區衛生所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6812064",
+    "city": "高雄市",
+    "district": "美濃區",
+    "address": "高雄市美濃區美中路２４６號",
+    "lat": 22.895215,
+    "lng": 120.541286,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2850,
+    "name": "群明中醫診所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6820208",
+    "city": "高雄市",
+    "district": "美濃區",
+    "address": "高雄市美濃區美中路２５１號",
+    "lat": 22.89515,
+    "lng": 120.542652,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2851,
+    "name": "黃寶慧婦產科診所",
+    "team": "阮綜合社區居家醫療群",
+    "phone": "(07)3308365",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區三多三路１２４號１樓",
+    "lat": 22.616208,
+    "lng": 120.310631,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2852,
+    "name": "冬勝診所",
+    "team": "國高總 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7278392",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區中正一路４７２號１樓",
+    "lat": 22.630039,
+    "lng": 120.323775,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2853,
+    "name": "光華馬光中醫診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7262959",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區光華一路１４８－２３號１－２樓",
+    "lat": 22.622366,
+    "lng": 120.316394,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2854,
+    "name": "高雄市立中醫醫院",
+    "team": "國高總 / 小港居家照護中心 / 義大醫院居家醫療整合照護團隊 / 聖功 / 阮綜合社區居家醫療群 / 高聯醫 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊 / 高雄民生醫院",
+    "phone": "(07)7133186",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區凱旋二路１３２號",
+    "lat": 22.626023,
+    "lng": 120.324226,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2855,
+    "name": "柏美皮膚科診所",
+    "team": "高雄民生醫院",
+    "phone": "(07)2231897",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區同慶路１３６號１、２樓",
+    "lat": 22.627198,
+    "lng": 120.319596,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2856,
+    "name": "欣蓮馨中醫診所",
+    "team": "國高總 / 小港居家照護中心 / 旗山區居家醫療照護團隊 / 義大醫院居家醫療整合照護團隊 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)2231586",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區和平一路１４４巷３３之３號１樓",
+    "lat": 22.627939,
+    "lng": 120.320329,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2857,
+    "name": "小太陽診所",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)2267753",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區和平一路１５０號",
+    "lat": 22.627606,
+    "lng": 120.319151,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2858,
+    "name": "展穎診所",
+    "team": "小港居家照護中心 / 阮綜合社區居家醫療群 / 高雄榮民總醫院居家醫療照護團隊 / 高雄民生醫院",
+    "phone": "(07)7130822",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區四維一路１５７號",
+    "lat": 22.623989,
+    "lng": 120.32441,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2859,
+    "name": "王勇智耳鼻喉科診所",
+    "team": "國高總",
+    "phone": "(07)7253460",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區四維二路２４７號",
+    "lat": 22.621567,
+    "lng": 120.317167,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2860,
+    "name": "楊家福診所",
+    "team": "高醫社區照護中心",
+    "phone": "(07)7160933",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區大順三路５２號１，２樓",
+    "lat": 22.630929,
+    "lng": 120.324235,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2861,
+    "name": "蔣小兒科診所",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)2220838",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區安祥里泰順街６４號",
+    "lat": 22.631372,
+    "lng": 120.317898,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2862,
+    "name": "劉永豐診所",
+    "team": "國高總 / 小港居家照護中心 / 屏東基督教醫院 / 岡山居家醫療照護整合 / 義大醫院居家醫療整合照護團隊 / 聖功 / 阮綜合社區居家醫療群 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊 / 高雄民生醫院",
+    "phone": "(07)7492636",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區建國一路15-1號一.二樓",
+    "lat": 22.628893,
+    "lng": 120.340538,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2863,
+    "name": "新鴻遠診所",
+    "team": "聖功",
+    "phone": "(07)7229860",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區建國一路１１３－２號１樓",
+    "lat": 22.631305,
+    "lng": 120.333175,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2864,
+    "name": "林國坤診所",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7225391",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區建國一路１１５之４號",
+    "lat": 22.631444,
+    "lng": 120.333002,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2865,
+    "name": "一誠診所",
+    "team": "高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7511156",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區建國一路１１５號之５",
+    "lat": 22.631444,
+    "lng": 120.333002,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2866,
+    "name": "吳三江內科診所",
+    "team": "國高總 / 聖功 / 阮綜合社區居家醫療群 / 高醫社區照護中心",
+    "phone": "(07)2222088",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區憲政路２４０號(１、２、３、４樓)",
+    "lat": 22.636682,
+    "lng": 120.321521,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2867,
+    "name": "張清雲內科家醫科診所",
+    "team": "阮綜合社區居家醫療群",
+    "phone": "(07)3314071",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區成功一路１５５號2樓",
+    "lat": 22.615861,
+    "lng": 120.296859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2868,
+    "name": "正言堂中醫診所",
+    "team": "高醫社區照護中心",
+    "phone": "(07)7227416",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區正言路７６號１樓",
+    "lat": 22.631901,
+    "lng": 120.330791,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2869,
+    "name": "鍾展生耳鼻喉科診所",
+    "team": "阮綜合社區居家醫療群",
+    "phone": "(07)7719595",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區武慶三路８４號",
+    "lat": 22.620231,
+    "lng": 120.331895,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2870,
+    "name": "童春診所",
+    "team": "高聯醫 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7210983",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區武慶三路９８號",
+    "lat": 22.620491,
+    "lng": 120.331865,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2871,
+    "name": "富元健康管理診所",
+    "team": "阮綜合社區居家醫療群 / 高聯醫",
+    "phone": "(07)5867227",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區永定街５８號１樓",
+    "lat": 22.618857,
+    "lng": 120.311799,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2872,
+    "name": "徐獨立診所",
+    "team": "國高總 / 小港居家照護中心 / 聖功 / 阮綜合社區居家醫療群 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7133284",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區福人里武慶三路１４４號",
+    "lat": 22.621459,
+    "lng": 120.331707,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2873,
+    "name": "英明新世紀中醫診所",
+    "team": "國軍左營醫院 / 國高總 / 小港居家照護中心 / 旗山區居家醫療照護團隊 / 義大醫院居家醫療整合照護團隊 / 聖功 / 阮綜合社區居家醫療群 / 高聯醫 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊 / 高雄民生醫院",
+    "phone": "(07)7160388",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區英明路１４９號１樓",
+    "lat": 22.616803,
+    "lng": 120.324561,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2874,
+    "name": "英明診所",
+    "team": "阮綜合社區居家醫療群",
+    "phone": "(07)7273688",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區英明路１５３號之１（１樓及夾層）",
+    "lat": 22.616929,
+    "lng": 120.324502,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2875,
+    "name": "鎮安診所",
+    "team": "高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7156166",
+    "city": "高雄市",
+    "district": "苓雅區",
+    "address": "高雄市苓雅區輔仁路１１６號",
+    "lat": 22.630834,
+    "lng": 120.333538,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2876,
+    "name": "高雄市茂林區衛生所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6801046",
+    "city": "高雄市",
+    "district": "茂林區",
+    "address": "高雄市茂林區茂林里茂林巷８－４號",
+    "lat": 22.886391,
+    "lng": 120.664134,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2877,
+    "name": "茄萣好診所",
+    "team": "岡山居家醫療照護整合 / 岡秀居家醫療照護組",
+    "phone": "(07)6900208",
+    "city": "高雄市",
+    "district": "茄萣區",
+    "address": "高雄市茄萣區保定里仁愛路二段７２號１樓",
+    "lat": 22.895875,
+    "lng": 120.185181,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2878,
+    "name": "高雄市茄萣區衛生所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6989275",
+    "city": "高雄市",
+    "district": "茄萣區",
+    "address": "高雄市茄萣區吉定里濱海路二段１號",
+    "lat": 22.887939,
+    "lng": 120.185115,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2879,
+    "name": "醫生館診所",
+    "team": "小港居家照護中心 / 岡山居家醫療照護整合 / 義大醫院居家醫療整合照護團隊 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)6907088",
+    "city": "高雄市",
+    "district": "茄萣區",
+    "address": "高雄市茄萣區嘉樂里茄萣路二段１２１號",
+    "lat": 22.899537,
+    "lng": 120.183081,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2880,
+    "name": "吳南寬診所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6921275",
+    "city": "高雄市",
+    "district": "茄萣區",
+    "address": "高雄市茄萣區白砂路２５７號１樓",
+    "lat": 22.913518,
+    "lng": 120.185147,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2881,
+    "name": "祐民診所",
+    "team": "岡山居家醫療照護整合 / 義大醫院居家醫療整合照護團隊",
+    "phone": "(07)6072211",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區中和街１８０號",
+    "lat": 22.858904,
+    "lng": 120.257629,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2882,
+    "name": "秀傳醫療社團法人高雄秀傳紀念醫院",
+    "team": "岡秀居家醫療照護組",
+    "phone": "(07)6956666",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區北嶺六路１００號地上１、２、６、８、９樓",
+    "lat": 22.834334,
+    "lng": 120.265961,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護",
+      "在宅急症照護"
+    ]
+  },
+  {
+    "id": 2883,
+    "name": "馨美診所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6074999",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區大社路１５７號",
+    "lat": 22.864941,
+    "lng": 120.263467,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2884,
+    "name": "國良診所",
+    "team": "岡山居家醫療照護整合 / 義大醫院居家醫療整合照護團隊",
+    "phone": "(07)6076686",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區大社路２７號",
+    "lat": 22.8627,
+    "lng": 120.261555,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2885,
+    "name": "長星診所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6973411",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區大社路６８號",
+    "lat": 22.862928,
+    "lng": 120.262147,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2886,
+    "name": "安心耳鼻喉科診所",
+    "team": "岡山居家醫療照護整合",
+    "phone": "(07)6071288",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區大社路９４號１樓",
+    "lat": 22.863938,
+    "lng": 120.263031,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2887,
+    "name": "溫賀睿和醫院",
+    "team": "義大醫院居家醫療整合照護團隊",
+    "phone": "(07)6965136",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區延平路５７號 地上１－５樓",
+    "lat": 22.857996,
+    "lng": 120.258624,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2888,
+    "name": "高雄市路竹區衛生所",
+    "team": "義大醫院居家醫療整合照護團隊 / 高聯醫 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)6962449",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區竹南里國昌路８６巷２２號",
+    "lat": 22.855394,
+    "lng": 120.258894,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2889,
+    "name": "仁澤診所",
+    "team": "高醫社區照護中心",
+    "phone": "(07)6076000",
+    "city": "高雄市",
+    "district": "路竹區",
+    "address": "高雄市路竹區竹西里國昌路３３１號",
+    "lat": 22.861698,
+    "lng": 120.255696,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2890,
+    "name": "高雄市那瑪夏區衛生所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6701142",
+    "city": "高雄市",
+    "district": "那瑪夏區",
+    "address": "高雄市那瑪夏區瑪雅里６鄰平和巷２５２號",
+    "lat": 23.250565,
+    "lng": 120.705094,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2891,
+    "name": "阿蓮康健診所",
+    "team": "旗山區居家醫療照護團隊",
+    "phone": "(07)6317288",
+    "city": "高雄市",
+    "district": "阿蓮區",
+    "address": "高雄市阿蓮區中正路３８３號",
+    "lat": 22.880583,
+    "lng": 120.332977,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2892,
+    "name": "高雄市阿蓮區衛生所",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)6317141",
+    "city": "高雄市",
+    "district": "阿蓮區",
+    "address": "高雄市阿蓮區民生路９４－１號",
+    "lat": 22.88288,
+    "lng": 120.327507,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2893,
+    "name": "正宏耳鼻喉科診所",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7451196",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區中山東路５６３號１樓",
+    "lat": 22.629247,
+    "lng": 120.381802,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2894,
+    "name": "吳外科骨科診所",
+    "team": "國高總",
+    "phone": "(07)7465265",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區中山西路１０２之９號",
+    "lat": 22.626914,
+    "lng": 120.352755,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2895,
+    "name": "同仁診所",
+    "team": "國高總 / 阮綜合社區居家醫療群 / 高聯醫 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7462636",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區中山路２１３號",
+    "lat": 22.624436,
+    "lng": 120.356921,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2896,
+    "name": "易鴻中醫診所",
+    "team": "惠德醫院居家醫療團隊 / 高雄榮民總醫院居家醫療照護團隊 / 鳳山居家醫療照護團隊",
+    "phone": "(07)7657055",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區五甲一路６９２－１號１樓",
+    "lat": 22.608757,
+    "lng": 120.347826,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2897,
+    "name": "五甲馬光中醫診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7275276",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區五甲二路２７６號１－３樓",
+    "lat": 22.600453,
+    "lng": 120.338886,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2898,
+    "name": "莊維周婦產科診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)8318999",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區五福二路１６５號",
+    "lat": 22.58758,
+    "lng": 120.328144,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2899,
+    "name": "邱正義婦產科診所",
+    "team": "國高總",
+    "phone": "(07)7416177",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區光明里光復路１號１至４樓",
+    "lat": 22.628252,
+    "lng": 120.361679,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2900,
+    "name": "高內兒科診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7424597",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區光明里民生路８１號",
+    "lat": 22.62635,
+    "lng": 120.360919,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2901,
+    "name": "鳳城中醫診所",
+    "team": "小港居家照護中心",
+    "phone": "(07)7030033",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區勝利路５３號１樓及５５號１樓",
+    "lat": 22.628483,
+    "lng": 120.373605,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2902,
+    "name": "鳳山全民診所",
+    "team": "國高總 / 寶建社區醫療團隊 / 義大醫院居家醫療整合照護團隊 / 阮綜合社區居家醫療群 / 高聯醫 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊 / 高雄長庚居家照護團隊醫療 / 鳳山居家醫療照護團隊",
+    "phone": "(07)7037038",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區博愛路３２８號",
+    "lat": 22.630825,
+    "lng": 120.368647,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2903,
+    "name": "鳳東芢莘中醫診所",
+    "team": "小港居家照護中心 / 高醫社區照護中心 / 高雄民生醫院 / 鳳山居家醫療照護團隊",
+    "phone": "(07)7406251",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區博愛路８９號１樓",
+    "lat": 22.626948,
+    "lng": 120.37317,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2904,
+    "name": "至和中醫診所",
+    "team": "惠德醫院居家醫療團隊 / 高聯醫 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7630663",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區國光里新富路３８９號１樓",
+    "lat": 22.616277,
+    "lng": 120.348426,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2905,
+    "name": "澄明診所",
+    "team": "國高總 / 小港居家照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7633595",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區國富路２８號",
+    "lat": 22.615595,
+    "lng": 120.349802,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2906,
+    "name": "欣欣婦產科診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7667766",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區大明路６３號",
+    "lat": 22.608198,
+    "lng": 120.341638,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2907,
+    "name": "楊誠恕診所",
+    "team": "國高總",
+    "phone": "(07)7016090",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區工協街４７號１樓",
+    "lat": 22.62968,
+    "lng": 120.371731,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2908,
+    "name": "文山診所",
+    "team": "國高總 / 小港居家照護中心 / 義大醫院居家醫療整合照護團隊 / 聖功 / 阮綜合社區居家醫療群 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊 / 鳳山居家醫療照護團隊",
+    "phone": "(07)7107010",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區建國路三段１５７號１樓",
+    "lat": 22.63674,
+    "lng": 120.35368,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2909,
+    "name": "松佑診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7802222",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區文德路９２號",
+    "lat": 22.640016,
+    "lng": 120.353204,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2910,
+    "name": "文山維康診所",
+    "team": "聖功 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7670933",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區文衡路３０８號",
+    "lat": 22.640086,
+    "lng": 120.355901,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2911,
+    "name": "大欣診所",
+    "team": "旗山區居家醫療照護團隊 / 義大醫院居家醫療整合照護團隊 / 聖功 / 高雄榮民總醫院居家醫療照護團隊 / 高雄長庚居家照護團隊醫療 / 鳳山居家醫療照護團隊",
+    "phone": "(07)7993009",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區文衡路３７號１樓",
+    "lat": 22.633048,
+    "lng": 120.357817,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2912,
+    "name": "德佐中醫診所",
+    "team": "國軍左營醫院 / 岡山居家醫療照護整合 / 義大醫院居家醫療整合照護團隊",
+    "phone": "(07)7313123",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區文龍東路２７６號１樓",
+    "lat": 22.640803,
+    "lng": 120.367602,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2913,
+    "name": "鳳山李嘉文泌尿科診所",
+    "team": "國高總 / 鳳山居家醫療照護團隊",
+    "phone": "(07)7659229",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區新富路２６６號１、２樓",
+    "lat": 22.6126,
+    "lng": 120.341058,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2914,
+    "name": "凱旋診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7637639",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區新富里凱旋路２６１號",
+    "lat": 22.613266,
+    "lng": 120.349167,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2915,
+    "name": "韓台基診所",
+    "team": "國高總",
+    "phone": "(07)7662525",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區新甲里新富路３３３號",
+    "lat": 22.613134,
+    "lng": 120.344741,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2916,
+    "name": "王楩楠內兒科診所",
+    "team": "國高總",
+    "phone": "(07)7460334",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區瑞竹里光遠路８２號",
+    "lat": 22.624063,
+    "lng": 120.366192,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2917,
+    "name": "大大中醫診所",
+    "team": "高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊 / 高雄民生醫院",
+    "phone": "(07)7455139",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區瑞興路３６７號１－２樓",
+    "lat": 22.63014,
+    "lng": 120.36755,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2918,
+    "name": "德恩診所",
+    "team": "國高總",
+    "phone": "(07)7194722",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區生明里王生明路１３３號",
+    "lat": 22.619879,
+    "lng": 120.362636,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2919,
+    "name": "林誓揚診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7482228",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區經武路１８號",
+    "lat": 22.62619,
+    "lng": 120.362199,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2920,
+    "name": "安心婦產科診所",
+    "team": "國高總",
+    "phone": "(07)7434086",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區經武路８１號",
+    "lat": 22.627777,
+    "lng": 120.362234,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2921,
+    "name": "鳳山馬光中醫診所",
+    "team": "鳳山居家醫療照護團隊",
+    "phone": "(07)7478055",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區維新路１２２號１－２樓",
+    "lat": 22.624542,
+    "lng": 120.361139,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2922,
+    "name": "國民小兒科診所",
+    "team": "國高總 / 聖功 / 高醫社區照護中心",
+    "phone": "(07)7427925",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區縣口里中正路３７號",
+    "lat": 22.625296,
+    "lng": 120.359243,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2923,
+    "name": "均安診所",
+    "team": "阮綜合社區居家醫療群 / 高醫社區照護中心",
+    "phone": "(07)7533241",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區老爺里中崙四路２２號",
+    "lat": 22.599681,
+    "lng": 120.351496,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2924,
+    "name": "張簡精神科診所",
+    "team": "國高總",
+    "phone": "(07)7632048",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區老爺里五甲一路６００號",
+    "lat": 22.610581,
+    "lng": 120.348929,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2925,
+    "name": "錦明小兒科診所",
+    "team": "國高總",
+    "phone": "(07)7683688",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區自強二路１７１號",
+    "lat": 22.597114,
+    "lng": 120.326936,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2926,
+    "name": "欣診所",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)7537532",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區誠義里１５鄰誠義路３１號１－２樓",
+    "lat": 22.614063,
+    "lng": 120.360113,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2927,
+    "name": "芢莘中醫診所",
+    "team": "國高總 / 小港居家照護中心 / 惠德醫院居家醫療團隊 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊 / 高雄民生醫院 / 鳳山居家醫療照護團隊",
+    "phone": "(07)7190635",
+    "city": "高雄市",
+    "district": "鳳山區",
+    "address": "高雄市鳳山區青年路一段３３４號１－２樓",
+    "lat": 22.626773,
+    "lng": 120.349372,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2928,
+    "name": "腎美診所",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)5544900",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區中華一路３３６號１．２．６樓",
+    "lat": 22.662206,
+    "lng": 120.292123,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2929,
+    "name": "恆芯診所",
+    "team": "高醫社區照護中心",
+    "phone": "(07)5529900",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區中華一路８５６號１－２樓",
+    "lat": 22.659309,
+    "lng": 120.292031,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2930,
+    "name": "高雄市立聯合醫院",
+    "team": "高聯醫",
+    "phone": "(07)5552565",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區中華一路９７６號",
+    "lat": 22.654963,
+    "lng": 120.291106,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2931,
+    "name": "為好診所",
+    "team": "高聯醫 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)5215489",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區九如四路９５７號１－３樓",
+    "lat": 22.655795,
+    "lng": 120.278768,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2932,
+    "name": "禾家安診所",
+    "team": "國高總 / 小港居家照護中心 / 高聯醫",
+    "phone": "(07)5526355",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區文信路２５２號１樓及夾層",
+    "lat": 22.664641,
+    "lng": 120.299301,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2933,
+    "name": "朱光興診所",
+    "team": "高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)5227188",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區文信路２５６號１樓",
+    "lat": 22.664719,
+    "lng": 120.299112,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2934,
+    "name": "謝加晉診所",
+    "team": "高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)5532526",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區明誠里民利街１號１Ｆ",
+    "lat": 22.661677,
+    "lng": 120.295024,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2935,
+    "name": "家安診所",
+    "team": "高醫社區照護中心",
+    "phone": "(07)5541515",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區明誠里裕誠路１５１５號",
+    "lat": 22.664859,
+    "lng": 120.295164,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2936,
+    "name": "高美中醫診所",
+    "team": "國軍左營醫院 / 高聯醫",
+    "phone": "(07)5522635",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區美術北三路２３５號１樓",
+    "lat": 22.663781,
+    "lng": 120.286334,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2937,
+    "name": "心程診所",
+    "team": "高聯醫",
+    "phone": "(07)5226802",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區美術南三路５５號１樓",
+    "lat": 22.652888,
+    "lng": 120.289592,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2938,
+    "name": "嘉樂家醫診所",
+    "team": "國高總 / 小港居家照護中心 / 高聯醫 / 高醫社區照護中心",
+    "phone": "(07)5521542",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區美術東五路１４１號１樓",
+    "lat": 22.658844,
+    "lng": 120.290695,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2939,
+    "name": "三好診所",
+    "team": "國高總 / 高醫社區照護中心",
+    "phone": "(07)5509118",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區美術東六街２４６號１樓",
+    "lat": 22.661604,
+    "lng": 120.291615,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2940,
+    "name": "美術清華診所",
+    "team": "高聯醫",
+    "phone": "(07)5557333",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區美術館路８１號１樓",
+    "lat": 22.654644,
+    "lng": 120.290482,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2941,
+    "name": "文良鄰好診所",
+    "team": "國高總 / 小港居家照護中心 / 阮綜合社區居家醫療群 / 高聯醫 / 高醫社區照護中心 / 高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)5535760",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區華榮路３５２號１樓",
+    "lat": 22.667691,
+    "lng": 120.296187,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2942,
+    "name": "長佑診所",
+    "team": "高聯醫",
+    "phone": "(07)5532356",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區裕誠路１５８０號１－３樓",
+    "lat": 22.663507,
+    "lng": 120.294165,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2943,
+    "name": "正大醫院",
+    "team": "高雄榮民總醫院居家醫療照護團隊",
+    "phone": "(07)5823989",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區鼓山三路１２８－９號",
+    "lat": 22.663859,
+    "lng": 120.279597,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療"
+    ]
+  },
+  {
+    "id": 2944,
+    "name": "弘興藥局",
+    "team": "小港居家照護中心 / 聖功 / 高聯醫 / 高醫社區照護中心",
+    "phone": "(07)5612677",
+    "city": "高雄市",
+    "district": "鼓山區",
+    "address": "高雄市鼓山區鼓山三路４８－１１號",
+    "lat": 22.654725,
+    "lng": 120.275616,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家藥事照護"
+    ]
   }
 ]
