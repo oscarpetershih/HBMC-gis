@@ -3,259 +3,327 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣居家醫療照護 GIS 地圖查詢</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>台灣居家醫療照護 GIS 查詢地圖</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
-    body { font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif; }
-    #map { height: 100%; width: 100%; z-index: 1; }
-    .custom-pin {
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 9999px; color: white; font-weight: bold;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3); border: 2.5px solid white;
-      transition: transform 0.15s ease;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    body { display: flex; flex-direction: column; height: 100vh; background: #f8fafc; color: #1e293b; }
+    header { background: #0f6b6e; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); z-index: 1000; }
+    .header-title { display: flex; align-items: center; gap: 12px; }
+    .header-icon { width: 36px; height: 36px; background: rgba(255,255,255,0.18); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    header p { font-size: 12px; opacity: 0.88; margin-top: 2px; }
+    .badge-top { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 5px 12px; border-radius: 20px; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+    .dot-green { width: 8px; height: 8px; background: #34d399; border-radius: 50%; display: inline-block; }
+
+    .main-container { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 395px; background: #fff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; overflow: hidden; }
+    .filters { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; overflow-y: auto; max-height: 64%; }
+    .filter-group { margin-bottom: 12px; }
+    .filter-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .search-row { display: flex; gap: 6px; }
+    input[type="text"], select { width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+    input[type="text"]:focus, select:focus { border-color: #0f6b6e; }
+    .btn-search { background: #0f6b6e; color: #fff; border: none; border-radius: 8px; padding: 0 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-search:hover { background: #0c5658; }
+    .btn-clear { background: #e2e8f0; color: #334155; border: none; border-radius: 8px; padding: 0 10px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .btn-clear:hover { background: #cbd5e1; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toggle-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; cursor: pointer; }
+    .toggle-box.secondary { background: #f0f9ff; border-color: #bae6fd; }
+    .toggle-left { display: flex; align-items: center; gap: 10px; }
+    .toggle-left input { width: 17px; height: 17px; accent-color: #0f6b6e; cursor: pointer; }
+    .toggle-title { font-size: 13px; font-weight: 700; color: #064e3b; }
+    .toggle-box.secondary .toggle-title { color: #0369a1; }
+    .toggle-sub { font-size: 11px; color: #047857; margin-top: 2px; }
+    .toggle-box.secondary .toggle-sub { color: #0284c7; }
+    .pill { background: #059669; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+    .toggle-box.secondary .pill { background: #0284c7; }
+
+    .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px; }
+    .checkbox-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #334155; cursor: pointer; }
+    .checkbox-item input { accent-color: #0f6b6e; width: 15px; height: 15px; }
+    .text-red { color: #dc2626; font-weight: 600; }
+
+    .list-header { padding: 10px 16px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #334155; }
+    .count-highlight { color: #0f6b6e; font-size: 15px; }
+    .clinic-list { flex: 1; overflow-y: auto; padding: 10px; }
+    .clinic-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; cursor: pointer; transition: all 0.15s; background: #fff; }
+    .clinic-card:hover { border-color: #0f6b6e; box-shadow: 0 3px 10px rgba(15,107,110,0.08); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 15px; font-weight: 700; color: #0f172a; }
+    .badge-role { font-size: 11px; padding: 2px 7px; border-radius: 6px; white-space: nowrap; font-weight: 600; }
+    .role-primary { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .role-partner { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .card-team { font-size: 12px; color: #0f6b6e; margin-top: 4px; font-weight: 500; }
+    .card-info { font-size: 12px; color: #475569; margin-top: 5px; line-height: 1.4; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .tag { font-size: 11px; background: #f1f5f9; color: #334155; padding: 2px 8px; border-radius: 5px; border: 1px solid #e2e8f0; }
+    .tag.special { background: #fef2f2; color: #dc2626; border-color: #fecaca; font-weight: 600; }
+
+    #map { flex: 1; height: 100%; position: relative; }
+    .legend { position: absolute; bottom: 24px; right: 20px; background: rgba(255,255,255,0.95); padding: 12px 14px; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); z-index: 999; font-size: 12px; }
+    .legend-title { font-weight: 700; margin-bottom: 6px; color: #1e293b; }
+    .legend-item { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+    .dot-marker { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+    .popup-box { min-width: 240px; }
+    .popup-badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; }
+    .popup-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .popup-team { font-size: 12px; color: #0f6b6e; font-weight: 600; margin-bottom: 8px; }
+    .popup-detail { font-size: 13px; color: #334155; margin-bottom: 4px; line-height: 1.4; }
+    .nav-btn { display: block; text-align: center; background: #0f6b6e; color: #fff !important; text-decoration: none; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-top: 10px; }
+
+    @media (max-width: 768px) {
+      .main-container { flex-direction: column; }
+      .sidebar { width: 100%; height: 52%; }
+      #map { height: 48%; }
     }
-    .custom-pin:hover { transform: scale(1.15); }
-    .leaflet-popup-content-wrapper { border-radius: 12px; padding: 2px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15); }
-    .leaflet-popup-content { margin: 12px 14px; line-height: 1.5; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden">
-
-  <!-- 頂部導覽列 -->
-  <header class="bg-[#006A71] text-white px-4 py-3 shadow-md flex items-center justify-between z-20 shrink-0">
-    <div class="flex items-center gap-3">
-      <div class="bg-white/15 p-2 rounded-lg">
-        <svg class="w-6 h-6 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-        </svg>
-      </div>
+<body>
+  <header>
+    <div class="header-title">
+      <div class="header-icon">📍</div>
       <div>
-        <h1 class="text-lg font-bold tracking-wide leading-tight">台灣居家醫療照護 GIS 查詢地圖</h1>
-        <p class="text-xs text-teal-100 opacity-90">資料來源：衛生福利部中央健康保險署（定期自動更新）</p>
+        <h1>台灣居家醫療照護 GIS 查詢地圖</h1>
+        <p>資料來源：衛生福利部中央健康保險署（定期自動更新）</p>
       </div>
     </div>
-    <div class="flex items-center gap-3">
-      <span class="hidden sm:inline-flex items-center gap-1.5 bg-teal-900/50 border border-teal-400/30 px-3 py-1 rounded-full text-xs">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        以近三個月有收案院所為主
-      </span>
-      <button id="mobile-toggle-btn" class="md:hidden bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">
-        篩選條件
-      </button>
-    </div>
+    <div class="badge-top"><span class="dot-green"></span> 收錄全體主責與合作居護所/診所</div>
   </header>
 
-  <!-- 主內容區 -->
-  <div class="flex-1 flex relative overflow-hidden">
-    <aside id="sidebar" class="w-80 sm:w-96 bg-white border-r border-slate-200 flex flex-col z-10 shadow-lg absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-200">
-      <div class="p-4 border-b border-slate-100 space-y-3 bg-slate-50/70">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">關鍵字搜尋（院所 / 照護團隊 / 路名）</label>
-          <input id="search-input" type="text" placeholder="輸入關鍵字搜尋..." class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#006A71]" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">縣市定位</label>
-            <select id="city-select" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
-              <option value="all">全台灣</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">鄉鎮市區</label>
-            <select id="district-select" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
-              <option value="all">全部行政區</option>
-            </select>
+  <div class="main-container">
+    <aside class="sidebar">
+      <div class="filters">
+        <div class="filter-group">
+          <label>關鍵字搜尋（院所 / 居護所 / 照護團隊 / 路名）</label>
+          <div class="search-row">
+            <input type="text" id="searchInput" placeholder="例如：臺大、青禾、如己..." />
+            <button type="button" class="btn-search" id="btnSearch">搜尋</button>
+            <button type="button" class="btn-clear" id="btnClear">清除</button>
           </div>
         </div>
-      </div>
 
-      <div class="p-4 border-b border-slate-100 space-y-3">
-        <label class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
-          <div class="flex items-center gap-2.5">
-            <input id="filter-active" type="checkbox" checked class="w-4 h-4 accent-[#006A71] rounded" />
+        <div class="row-2 filter-group">
+          <div>
+            <label>縣市定位</label>
+            <select id="citySelect"><option value="">全台灣</option></select>
+          </div>
+          <div>
+            <label>鄉鎮市區</label>
+            <select id="districtSelect"><option value="">全部行政區</option></select>
+          </div>
+        </div>
+
+        <label class="toggle-box" for="activeFilter">
+          <div class="toggle-left">
+            <input type="checkbox" id="activeFilter" checked />
             <div>
-              <div class="text-sm font-bold text-emerald-900">僅顯示「近三個月有收案」</div>
-              <div class="text-[11px] text-emerald-700">自動過濾近期活躍服務之醫療團隊</div>
+              <div class="toggle-title">僅顯示「近三個月有收案」</div>
+              <div class="toggle-sub">自動過濾近期活躍服務之醫療團隊</div>
             </div>
           </div>
-          <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-600 text-white rounded-full">核心</span>
+          <span class="pill">核心</span>
         </label>
 
-        <div>
-          <div class="text-xs font-bold text-slate-600 mb-2">照護服務項目篩選（可複選）</div>
-          <div class="grid grid-cols-2 gap-1.5 text-xs">
-            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="居家醫療" class="service-checkbox accent-[#006A71]" /><span>居家醫療</span></label>
-            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="重度居家醫療" class="service-checkbox accent-[#006A71]" /><span>重度居家醫療</span></label>
-            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="安寧居家療護" class="service-checkbox accent-[#006A71]" /><span>安寧居家療護</span></label>
-            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="在宅急症照護" class="service-checkbox accent-[#006A71]" /><span class="font-bold text-rose-600">在宅急症照護</span></label>
-            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="居家呼吸照護" class="service-checkbox accent-[#006A71]" /><span>居家呼吸照護</span></label>
-            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="居家藥事照護" class="service-checkbox accent-[#006A71]" /><span>居家藥事照護</span></label>
+        <label class="toggle-box secondary" for="primaryOnlyFilter">
+          <div class="toggle-left">
+            <input type="checkbox" id="primaryOnlyFilter" />
+            <div>
+              <div class="toggle-title">僅顯示「團隊主責機構」</div>
+              <div class="toggle-sub">取消勾選可查詢青禾、如己等合作居護所</div>
+            </div>
+          </div>
+          <span class="pill">分層</span>
+        </label>
+
+        <div class="filter-group">
+          <label>照護服務項目篩選（可複選）</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" class="srv-chk" value="居家醫療" /> 居家醫療</label>
+            <label class="checkbox-item"><input type="checkbox" class="srv-chk" value="重度居家醫療" /> 重度居家醫療</label>
+            <label class="checkbox-item"><input type="checkbox" class="srv-chk" value="安寧居家療護" /> 安寧居家療護</label>
+            <label class="checkbox-item"><input type="checkbox" class="srv-chk" value="在宅急症照護" /> <span class="text-red">在宅急症照護</span></label>
+            <label class="checkbox-item"><input type="checkbox" class="srv-chk" value="居家呼吸照護" /> 居家呼吸照護</label>
+            <label class="checkbox-item"><input type="checkbox" class="srv-chk" value="居家藥事照護" /> 居家藥事照護</label>
           </div>
         </div>
       </div>
 
-      <div class="px-4 py-2 bg-slate-100 text-xs font-bold text-slate-600 flex justify-between items-center">
+      <div class="list-header">
         <span>符合條件院所清單</span>
-        <span class="text-[#006A71]">共 <span id="result-count" class="text-sm font-black">0</span> 家</span>
+        <span>共 <span class="count-highlight" id="resultCount">0</span> 家</span>
       </div>
-      <div id="clinic-list" class="flex-1 overflow-y-auto divide-y divide-slate-100">
-        <div class="p-6 text-center text-xs text-slate-400">資料載入中...</div>
-      </div>
+      <div class="clinic-list" id="clinicList"></div>
     </aside>
 
-    <main class="flex-1 relative">
-      <div id="map"></div>
-      <div class="absolute bottom-6 right-4 bg-white/95 p-3 rounded-xl shadow-md border border-slate-200 z-[400] text-xs space-y-1.5">
-        <div class="font-bold text-slate-700 mb-1">地圖圖標分級</div>
-        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-rose-600 border border-white inline-block"></span><span>具備「在宅急症 / 安寧居家」</span></div>
-        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#006A71] border border-white inline-block"></span><span>一般 / 重度居家醫療（近三月有收案）</span></div>
+    <div id="map">
+      <div class="legend">
+        <div class="legend-title">地圖圖標分級</div>
+        <div class="legend-item"><span class="dot-marker" style="background:#dc2626;"></span> 具備「在宅急症 / 安寧居家」</div>
+        <div class="legend-item"><span class="dot-marker" style="background:#0f6b6e;"></span> 一般 / 重度居家醫療</div>
       </div>
-    </main>
+    </div>
   </div>
 
   <script>
-    let clinicsData = [];
-    const map = L.map('map').setView([23.8, 121.0], 8);
+    const map = L.map('map').setView([25.0418, 121.5171], 12);
     L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
       attribution: '&copy; 內政部國土測繪中心',
       maxZoom: 19
     }).addTo(map);
 
-    const markerClusterGroup = L.markerClusterGroup({ maxClusterRadius: 45, spiderfyOnMaxZoom: true });
-    map.addLayer(markerClusterGroup);
+    let allClinics = [];
+    let markersLayer = L.layerGroup().addTo(map);
 
-    function populateCityDropdown() {
-      const citySelect = document.getElementById('city-select');
-      const cities = [...new Set(clinicsData.map(c => c.city).filter(Boolean))];
+    function createIcon(isSpecial) {
+      const color = isSpecial ? '#dc2626' : '#0f6b6e';
+      return L.divIcon({
+        className: 'custom-pin',
+        html: `<div style="background:${color};width:24px;height:24px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:13px;">+</div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+    }
+
+    async function initData() {
+      try {
+        const res = await fetch('clinics.json?t=' + Date.now());
+        allClinics = await res.json();
+        populateCities();
+        renderFiltered();
+      } catch (e) {
+        document.getElementById('clinicList').innerHTML = '<p style="text-align:center;color:#94a3b8;padding:24px;">資料載入中，請確認 GitHub Actions 已完成更新。</p>';
+      }
+    }
+
+    function populateCities() {
+      const citySelect = document.getElementById('citySelect');
+      const cities = [...new Set(allClinics.map(c => c.city).filter(Boolean))];
       cities.forEach(city => {
         const opt = document.createElement('option');
-        opt.value = city; opt.textContent = city;
+        opt.value = city;
+        opt.textContent = city;
         citySelect.appendChild(opt);
       });
     }
 
-    function updateDistrictDropdown() {
-      const selectedCity = document.getElementById('city-select').value;
-      const distSelect = document.getElementById('district-select');
-      distSelect.innerHTML = '<option value="all">全部行政區</option>';
-      if (selectedCity === 'all') return;
-      const districts = [...new Set(clinicsData.filter(c => c.city === selectedCity).map(c => c.district).filter(Boolean))];
-      districts.forEach(d => {
+    function updateDistricts() {
+      const city = document.getElementById('citySelect').value;
+      const distSelect = document.getElementById('districtSelect');
+      distSelect.innerHTML = '<option value="">全部行政區</option>';
+      if (!city) return;
+      const dists = [...new Set(allClinics.filter(c => c.city === city).map(c => c.district).filter(Boolean))];
+      dists.forEach(d => {
         const opt = document.createElement('option');
-        opt.value = d; opt.textContent = d;
+        opt.value = d;
+        opt.textContent = d;
         distSelect.appendChild(opt);
       });
     }
 
-    function createMarkerIcon(clinic) {
-      let bgColor = '#006A71';
-      if (!clinic.active3Months) bgColor = '#94a3b8';
-      else if (clinic.services.includes('在宅急症照護') || clinic.services.includes('安寧居家療護')) bgColor = '#e11d48';
-      return L.divIcon({
-        className: 'custom-div-icon',
-        html: `<div class="custom-pin" style="background-color: ${bgColor}; width: 32px; height: 32px;">+</div>`,
-        iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -16]
-      });
-    }
+    function renderFiltered() {
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+      const city = document.getElementById('citySelect').value;
+      const dist = document.getElementById('districtSelect').value;
+      const activeOnly = document.getElementById('activeFilter').checked;
+      const primaryOnly = document.getElementById('primaryOnlyFilter').checked;
+      const checkedSrvs = [...document.querySelectorAll('.srv-chk:checked')].map(el => el.value);
 
-    function createPopupContent(c) {
-      const serviceTags = (c.services || []).map(s => {
-        const isUrgent = s === '在宅急症照護' || s === '安寧居家療護';
-        const style = isUrgent ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-teal-50 text-teal-800 border-teal-200';
-        return `<span class="px-1.5 py-0.5 text-[11px] border rounded ${style}">${s}</span>`;
-      }).join('');
-      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`;
-      return `
-        <div class="w-64 sm:w-72">
-          <span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full mb-1">✓ 近三個月有收案</span>
-          <h3 class="font-bold text-sm text-slate-900 mb-1">${c.name}</h3>
-          <div class="text-xs text-[#006A71] font-medium mb-2">團隊：${c.team || '居家醫療照護團隊'}</div>
-          <div class="space-y-1 text-xs text-slate-600 border-t border-b border-slate-100 py-2 my-2">
-            <div><span class="font-bold">機構電話：</span><a href="tel:${c.phone}" class="text-blue-600 underline">${c.phone}</a></div>
-            <div><span class="font-bold">機構地址：</span>${c.address}</div>
-          </div>
-          <div class="flex flex-wrap gap-1 mb-3">${serviceTags}</div>
-          <a href="${googleMapsUrl}" target="_blank" class="block w-full text-center py-1.5 bg-[#006A71] text-white text-xs font-bold rounded-lg">開啟 Google Maps 導航 ↗</a>
-        </div>`;
-    }
-
-    function updateDashboard() {
-      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
-      const selectedCity = document.getElementById('city-select').value;
-      const selectedDistrict = document.getElementById('district-select').value;
-      const onlyActive = document.getElementById('filter-active').checked;
-      const checkedServices = Array.from(document.querySelectorAll('.service-checkbox:checked')).map(cb => cb.value);
-
-      const filtered = clinicsData.filter(c => {
-        if (onlyActive && !c.active3Months) return false;
-        if (selectedCity !== 'all' && c.city !== selectedCity) return false;
-        if (selectedDistrict !== 'all' && c.district !== selectedDistrict) return false;
-        if (keyword && !`${c.name} ${c.team} ${c.address}`.toLowerCase().includes(keyword)) return false;
-        if (checkedServices.length > 0 && !checkedServices.every(s => (c.services || []).includes(s))) return false;
+      const filtered = allClinics.filter(c => {
+        if (activeOnly && !c.active3Months) return false;
+        if (primaryOnly && !c.isPrimary) return false;
+        if (city && c.city !== city) return false;
+        if (dist && c.district !== dist) return false;
+        if (checkedSrvs.length > 0 && !checkedSrvs.every(s => (c.services || []).includes(s))) return false;
+        if (kw) {
+          const blob = `${c.name} ${c.team} ${c.address}`.toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
         return true;
       });
 
-      document.getElementById('result-count').textContent = filtered.length;
-      markerClusterGroup.clearLayers();
-      const listContainer = document.getElementById('clinic-list');
-      listContainer.innerHTML = '';
+      document.getElementById('resultCount').textContent = filtered.length;
+      markersLayer.clearLayers();
+      const listEl = document.getElementById('clinicList');
+      listEl.innerHTML = '';
 
       if (filtered.length === 0) {
-        listContainer.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">尚無符合條件資料（若剛建站，請先至 GitHub Actions 點擊執行更新）</div>`;
+        listEl.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:24px;">查無符合條件之機構，請放寬篩選條件。</p>';
         return;
       }
 
       const bounds = [];
-      filtered.forEach(c => {
-        const marker = L.marker([c.lat, c.lng], { icon: createMarkerIcon(c) });
-        marker.bindPopup(createPopupContent(c));
-        markerClusterGroup.addLayer(marker);
+      filtered.slice(0, 300).forEach(c => {
+        const isSpecial = (c.services || []).some(s => s.includes('安寧') || s.includes('在宅急症'));
+        const roleBadge = c.isPrimary
+          ? '<span class="badge-role role-primary">團隊主責</span>'
+          : '<span class="badge-role role-partner">合作居護/診所</span>';
+
+        const tagsHtml = (c.services || []).map(s => {
+          const cls = (s.includes('安寧') || s.includes('在宅急症')) ? 'tag special' : 'tag';
+          return `<span class="${cls}">${s}</span>`;
+        }).join('');
+
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.address)}`;
+        const popupHtml = `
+          <div class="popup-box">
+            <div class="popup-badge">✓ 近三個月有收案</div>
+            <div class="popup-title">${c.name}</div>
+            <div class="popup-team">團隊：${c.team}</div>
+            <div class="popup-detail">機構電話：<a href="tel:${c.phone}">${c.phone}</a></div>
+            <div class="popup-detail">機構地址：${c.address}</div>
+            <div class="tags">${tagsHtml}</div>
+            <a class="nav-btn" href="${navUrl}" target="_blank">開啟 Google Maps 導航 ↗</a>
+          </div>
+        `;
+
+        const marker = L.marker([c.lat, c.lng], { icon: createIcon(isSpecial) }).bindPopup(popupHtml);
+        markersLayer.addLayer(marker);
         bounds.push([c.lat, c.lng]);
 
-        const item = document.createElement('div');
-        item.className = 'p-3.5 hover:bg-teal-50/50 cursor-pointer transition';
-        item.innerHTML = `
-          <div class="flex items-start justify-between gap-2 mb-1">
-            <h4 class="font-bold text-xs text-slate-900">${c.name}</h4>
-            <span class="shrink-0 px-1.5 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded">有收案</span>
+        const card = document.createElement('div');
+        card.className = 'clinic-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-title">${c.name}</div>
+            ${roleBadge}
           </div>
-          <div class="text-[11px] text-[#006A71] mb-1">${c.team || ''}</div>
-          <div class="text-[11px] text-slate-500 truncate">${c.address}</div>`;
-        item.addEventListener('click', () => {
-          map.flyTo([c.lat, c.lng], 16, { duration: 0.8 });
-          setTimeout(() => marker.openPopup(), 800);
-          document.getElementById('sidebar').classList.add('-translate-x-full');
-        });
-        listContainer.appendChild(item);
+          <div class="card-team">團隊：${c.team}</div>
+          <div class="card-info">📍 ${c.address}<br/>📞 ${c.phone}</div>
+          <div class="tags">${tagsHtml}</div>
+        `;
+        card.onclick = () => {
+          map.setView([c.lat, c.lng], 16);
+          marker.openPopup();
+        };
+        listEl.appendChild(card);
       });
 
-      if (bounds.length > 0) map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+      if ((city || kw) && bounds.length > 0 && bounds.length <= 200) {
+        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+      }
     }
 
-    document.getElementById('search-input').addEventListener('input', updateDashboard);
-    document.getElementById('city-select').addEventListener('change', () => { updateDistrictDropdown(); updateDashboard(); });
-    document.getElementById('district-select').addEventListener('change', updateDashboard);
-    document.getElementById('filter-active').addEventListener('change', updateDashboard);
-    document.querySelectorAll('.service-checkbox').forEach(cb => cb.addEventListener('change', updateDashboard));
-    document.getElementById('mobile-toggle-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('-translate-x-full'));
+    document.getElementById('searchInput').addEventListener('input', renderFiltered);
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') renderFiltered();
+    });
+    document.getElementById('btnSearch').addEventListener('click', renderFiltered);
+    document.getElementById('btnClear').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      renderFiltered();
+    });
+    document.getElementById('citySelect').addEventListener('change', () => { updateDistricts(); renderFiltered(); });
+    document.getElementById('districtSelect').addEventListener('change', renderFiltered);
+    document.getElementById('activeFilter').addEventListener('change', renderFiltered);
+    document.getElementById('primaryOnlyFilter').addEventListener('change', renderFiltered);
+    document.querySelectorAll('.srv-chk').forEach(el => el.addEventListener('change', renderFiltered));
 
-    fetch('./clinics.json?v=' + Date.now())
-      .then(res => res.json())
-      .then(data => {
-        clinicsData = data;
-        populateCityDropdown();
-        updateDashboard();
-      })
-      .catch(() => {
-        document.getElementById('clinic-list').innerHTML = `<div class="p-6 text-center text-xs text-slate-500">等待首次資料抓取中，請到 GitHub Actions 執行更新腳本。</div>`;
-      });
+    initData();
   </script>
 </body>
 </html>
