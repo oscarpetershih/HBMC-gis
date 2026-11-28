@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣居家醫療照護 GIS 地圖查詢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif; }
+    #map { height: 100%; width: 100%; z-index: 1; }
+    .custom-pin {
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 9999px; color: white; font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3); border: 2.5px solid white;
+      transition: transform 0.15s ease;
+    }
+    .custom-pin:hover { transform: scale(1.15); }
+    .leaflet-popup-content-wrapper { border-radius: 12px; padding: 2px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15); }
+    .leaflet-popup-content { margin: 12px 14px; line-height: 1.5; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-[#006A71] text-white px-4 py-3 shadow-md flex items-center justify-between z-20 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="bg-white/15 p-2 rounded-lg">
+        <svg class="w-6 h-6 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold tracking-wide leading-tight">台灣居家醫療照護 GIS 查詢地圖</h1>
+        <p class="text-xs text-teal-100 opacity-90">資料來源：衛生福利部中央健康保險署（定期自動更新）</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="hidden sm:inline-flex items-center gap-1.5 bg-teal-900/50 border border-teal-400/30 px-3 py-1 rounded-full text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        以近三個月有收案院所為主
+      </span>
+      <button id="mobile-toggle-btn" class="md:hidden bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">
+        篩選條件
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <div class="flex-1 flex relative overflow-hidden">
+    <aside id="sidebar" class="w-80 sm:w-96 bg-white border-r border-slate-200 flex flex-col z-10 shadow-lg absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-slate-100 space-y-3 bg-slate-50/70">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">關鍵字搜尋（院所 / 照護團隊 / 路名）</label>
+          <input id="search-input" type="text" placeholder="輸入關鍵字搜尋..." class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#006A71]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">縣市定位</label>
+            <select id="city-select" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
+              <option value="all">全台灣</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">鄉鎮市區</label>
+            <select id="district-select" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
+              <option value="all">全部行政區</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-slate-100 space-y-3">
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <input id="filter-active" type="checkbox" checked class="w-4 h-4 accent-[#006A71] rounded" />
+            <div>
+              <div class="text-sm font-bold text-emerald-900">僅顯示「近三個月有收案」</div>
+              <div class="text-[11px] text-emerald-700">自動過濾近期活躍服務之醫療團隊</div>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-600 text-white rounded-full">核心</span>
+        </label>
+
+        <div>
+          <div class="text-xs font-bold text-slate-600 mb-2">照護服務項目篩選（可複選）</div>
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="居家醫療" class="service-checkbox accent-[#006A71]" /><span>居家醫療</span></label>
+            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="重度居家醫療" class="service-checkbox accent-[#006A71]" /><span>重度居家醫療</span></label>
+            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="安寧居家療護" class="service-checkbox accent-[#006A71]" /><span>安寧居家療護</span></label>
+            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="在宅急症照護" class="service-checkbox accent-[#006A71]" /><span class="font-bold text-rose-600">在宅急症照護</span></label>
+            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="居家呼吸照護" class="service-checkbox accent-[#006A71]" /><span>居家呼吸照護</span></label>
+            <label class="flex items-center gap-1.5 p-1 rounded cursor-pointer"><input type="checkbox" value="居家藥事照護" class="service-checkbox accent-[#006A71]" /><span>居家藥事照護</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-100 text-xs font-bold text-slate-600 flex justify-between items-center">
+        <span>符合條件院所清單</span>
+        <span class="text-[#006A71]">共 <span id="result-count" class="text-sm font-black">0</span> 家</span>
+      </div>
+      <div id="clinic-list" class="flex-1 overflow-y-auto divide-y divide-slate-100">
+        <div class="p-6 text-center text-xs text-slate-400">資料載入中...</div>
+      </div>
+    </aside>
+
+    <main class="flex-1 relative">
+      <div id="map"></div>
+      <div class="absolute bottom-6 right-4 bg-white/95 p-3 rounded-xl shadow-md border border-slate-200 z-[400] text-xs space-y-1.5">
+        <div class="font-bold text-slate-700 mb-1">地圖圖標分級</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-rose-600 border border-white inline-block"></span><span>具備「在宅急症 / 安寧居家」</span></div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#006A71] border border-white inline-block"></span><span>一般 / 重度居家醫療（近三月有收案）</span></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let clinicsData = [];
+    const map = L.map('map').setView([23.8, 121.0], 8);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 19
+    }).addTo(map);
+
+    const markerClusterGroup = L.markerClusterGroup({ maxClusterRadius: 45, spiderfyOnMaxZoom: true });
+    map.addLayer(markerClusterGroup);
+
+    function populateCityDropdown() {
+      const citySelect = document.getElementById('city-select');
+      const cities = [...new Set(clinicsData.map(c => c.city).filter(Boolean))];
+      cities.forEach(city => {
+        const opt = document.createElement('option');
+        opt.value = city; opt.textContent = city;
+        citySelect.appendChild(opt);
+      });
+    }
+
+    function updateDistrictDropdown() {
+      const selectedCity = document.getElementById('city-select').value;
+      const distSelect = document.getElementById('district-select');
+      distSelect.innerHTML = '<option value="all">全部行政區</option>';
+      if (selectedCity === 'all') return;
+      const districts = [...new Set(clinicsData.filter(c => c.city === selectedCity).map(c => c.district).filter(Boolean))];
+      districts.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = d;
+        distSelect.appendChild(opt);
+      });
+    }
+
+    function createMarkerIcon(clinic) {
+      let bgColor = '#006A71';
+      if (!clinic.active3Months) bgColor = '#94a3b8';
+      else if (clinic.services.includes('在宅急症照護') || clinic.services.includes('安寧居家療護')) bgColor = '#e11d48';
+      return L.divIcon({
+        className: 'custom-div-icon',
+        html: `<div class="custom-pin" style="background-color: ${bgColor}; width: 32px; height: 32px;">+</div>`,
+        iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -16]
+      });
+    }
+
+    function createPopupContent(c) {
+      const serviceTags = (c.services || []).map(s => {
+        const isUrgent = s === '在宅急症照護' || s === '安寧居家療護';
+        const style = isUrgent ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-teal-50 text-teal-800 border-teal-200';
+        return `<span class="px-1.5 py-0.5 text-[11px] border rounded ${style}">${s}</span>`;
+      }).join('');
+      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`;
+      return `
+        <div class="w-64 sm:w-72">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full mb-1">✓ 近三個月有收案</span>
+          <h3 class="font-bold text-sm text-slate-900 mb-1">${c.name}</h3>
+          <div class="text-xs text-[#006A71] font-medium mb-2">團隊：${c.team || '居家醫療照護團隊'}</div>
+          <div class="space-y-1 text-xs text-slate-600 border-t border-b border-slate-100 py-2 my-2">
+            <div><span class="font-bold">機構電話：</span><a href="tel:${c.phone}" class="text-blue-600 underline">${c.phone}</a></div>
+            <div><span class="font-bold">機構地址：</span>${c.address}</div>
+          </div>
+          <div class="flex flex-wrap gap-1 mb-3">${serviceTags}</div>
+          <a href="${googleMapsUrl}" target="_blank" class="block w-full text-center py-1.5 bg-[#006A71] text-white text-xs font-bold rounded-lg">開啟 Google Maps 導航 ↗</a>
+        </div>`;
+    }
+
+    function updateDashboard() {
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const selectedCity = document.getElementById('city-select').value;
+      const selectedDistrict = document.getElementById('district-select').value;
+      const onlyActive = document.getElementById('filter-active').checked;
+      const checkedServices = Array.from(document.querySelectorAll('.service-checkbox:checked')).map(cb => cb.value);
+
+      const filtered = clinicsData.filter(c => {
+        if (onlyActive && !c.active3Months) return false;
+        if (selectedCity !== 'all' && c.city !== selectedCity) return false;
+        if (selectedDistrict !== 'all' && c.district !== selectedDistrict) return false;
+        if (keyword && !`${c.name} ${c.team} ${c.address}`.toLowerCase().includes(keyword)) return false;
+        if (checkedServices.length > 0 && !checkedServices.every(s => (c.services || []).includes(s))) return false;
+        return true;
+      });
+
+      document.getElementById('result-count').textContent = filtered.length;
+      markerClusterGroup.clearLayers();
+      const listContainer = document.getElementById('clinic-list');
+      listContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">尚無符合條件資料（若剛建站，請先至 GitHub Actions 點擊執行更新）</div>`;
+        return;
+      }
+
+      const bounds = [];
+      filtered.forEach(c => {
+        const marker = L.marker([c.lat, c.lng], { icon: createMarkerIcon(c) });
+        marker.bindPopup(createPopupContent(c));
+        markerClusterGroup.addLayer(marker);
+        bounds.push([c.lat, c.lng]);
+
+        const item = document.createElement('div');
+        item.className = 'p-3.5 hover:bg-teal-50/50 cursor-pointer transition';
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <h4 class="font-bold text-xs text-slate-900">${c.name}</h4>
+            <span class="shrink-0 px-1.5 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded">有收案</span>
+          </div>
+          <div class="text-[11px] text-[#006A71] mb-1">${c.team || ''}</div>
+          <div class="text-[11px] text-slate-500 truncate">${c.address}</div>`;
+        item.addEventListener('click', () => {
+          map.flyTo([c.lat, c.lng], 16, { duration: 0.8 });
+          setTimeout(() => marker.openPopup(), 800);
+          document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+        listContainer.appendChild(item);
+      });
+
+      if (bounds.length > 0) map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+    }
+
+    document.getElementById('search-input').addEventListener('input', updateDashboard);
+    document.getElementById('city-select').addEventListener('change', () => { updateDistrictDropdown(); updateDashboard(); });
+    document.getElementById('district-select').addEventListener('change', updateDashboard);
+    document.getElementById('filter-active').addEventListener('change', updateDashboard);
+    document.querySelectorAll('.service-checkbox').forEach(cb => cb.addEventListener('change', updateDashboard));
+    document.getElementById('mobile-toggle-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('-translate-x-full'));
+
+    fetch('./clinics.json?v=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        clinicsData = data;
+        populateCityDropdown();
+        updateDashboard();
+      })
+      .catch(() => {
+        document.getElementById('clinic-list').innerHTML = `<div class="p-6 text-center text-xs text-slate-500">等待首次資料抓取中，請到 GitHub Actions 執行更新腳本。</div>`;
+      });
+  </script>
+</body>
+</html>
