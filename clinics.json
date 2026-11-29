@@ -50172,5 +50172,775 @@
       "居家醫療",
       "重度居家醫療"
     ]
+  },
+  {
+    "id": 2945,
+    "name": "永昱居家呼吸照護所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "(02)25563780",
+    "city": "臺北市",
+    "district": "大同區",
+    "address": "臺北市大同區承德路１段８３號１０樓之２",
+    "lat": 25.052421,
+    "lng": 121.517696,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家呼吸照護"
+    ]
+  },
+  {
+    "id": 2946,
+    "name": "心安居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2947,
+    "name": "和鄰居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2948,
+    "name": "日和居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2949,
+    "name": "築見居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2950,
+    "name": "辰光居家呼吸照護所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家呼吸照護"
+    ]
+  },
+  {
+    "id": 2951,
+    "name": "永康居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2952,
+    "name": "元元居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2953,
+    "name": "寧安居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2954,
+    "name": "恩生助產所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2955,
+    "name": "永瑩居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2956,
+    "name": "暖暖居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2957,
+    "name": "澄芯居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2958,
+    "name": "百安居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2959,
+    "name": "周玉惠助產所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2960,
+    "name": "敦仁診所附設居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2961,
+    "name": "奇異恩典居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2962,
+    "name": "富承居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2963,
+    "name": "宥恩居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2964,
+    "name": "惠安居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2965,
+    "name": "溫昕護理之家",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2966,
+    "name": "順安心居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2967,
+    "name": "禎和居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2968,
+    "name": "德明居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2969,
+    "name": "仁仁居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2970,
+    "name": "沐心居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2971,
+    "name": "康裕居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2972,
+    "name": "南投縣國姓鄉衛生所附設居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2973,
+    "name": "大新居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2974,
+    "name": "榮雪居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2975,
+    "name": "源芳居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2976,
+    "name": "春暖居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2977,
+    "name": "葡萄園護理之家",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2978,
+    "name": "永亦居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2979,
+    "name": "基礎居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2980,
+    "name": "佳護居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2981,
+    "name": "大慶居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2982,
+    "name": "天成醫院附設居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2983,
+    "name": "員林郭醫院附設護理之家",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2984,
+    "name": "宜蘭縣宜蘭市衛生所附設居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2985,
+    "name": "泳禾居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2986,
+    "name": "仁愛醫療財團法人附設大里仁愛居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
+  },
+  {
+    "id": 2987,
+    "name": "怡廷居家護理所",
+    "team": "健保特約居家護理所 / 呼吸照護所",
+    "phone": "nan",
+    "city": "",
+    "district": "",
+    "address": "nan",
+    "lat": 23.9791,
+    "lng": 120.982859,
+    "isPrimary": false,
+    "active3Months": true,
+    "services": [
+      "居家醫療",
+      "重度居家醫療",
+      "安寧居家療護"
+    ]
   }
 ]
