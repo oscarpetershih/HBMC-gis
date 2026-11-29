@@ -9,7 +9,7 @@ import pandas as pd
 import requests
 
 OUTPUT_JSON = "clinics.json"
-MAX_NEW_GEOCODE_PER_RUN = 1000
+MAX_NEW_GEOCODE_PER_RUN = 1200
 
 def clean_address(addr):
     half = "".join(
@@ -19,7 +19,7 @@ def clean_address(addr):
     cleaned = re.sub(r"\(.*?\)", "", half).strip()
     cleaned = re.sub(r"[;；].*$", "", cleaned).strip()
     cleaned = re.sub(r"、\d+號", "號", cleaned).strip()
-    cleaned = re.sub(r"\d+樓.*$\vert{}B\d+.*$", "", cleaned).strip()
+    cleaned = re.sub(r"\d+樓.*$|B\d+.*$", "", cleaned).strip()
     return cleaned
 
 def geocode_taiwan_address(address, clinic_name=""):
@@ -69,8 +69,9 @@ def load_existing_cache():
 
 def fetch_nhi_csv(rid):
     url = f"https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId={rid}"
-    resp = requests.get(url, timeout=45)
-    resp.raise_for_status()
+    resp = requests.get(url, timeout=30)
+    if resp.status_code != 200:
+        return pd.DataFrame()
     for enc in ["utf-8-sig", "utf-8", "cp950"]:
         try:
             df = pd.read_csv(io.BytesIO(resp.content), encoding=enc, dtype=str)
@@ -81,48 +82,42 @@ def fetch_nhi_csv(rid):
     return pd.DataFrame()
 
 def discover_nursing_datasets():
-    """從健保署開放資料目錄自動搜尋『居家護理』與『呼吸照護』的真實資料集編號"""
+    """透過健保署開放資料檢索 API 與系統編碼規則，精準抓出『居家護理機構』與『呼吸照護所』名冊"""
     found_rids = set()
-    # 常見健保特約居家護理機構 / 呼吸照護所已知資料集編號備援
-    candidate_rids = [
-        "A21030000I-D21008-001",
-        "A21030000I-D21009-001",
-        "A21030000I-D2100A-001",
-        "A21030000I-D2100B-001",
-        "A21030000I-D2100C-001",
-        "A21030000I-D2100D-001",
-        "A21030000I-D2100E-001",
-        "A21030000I-D2100F-001",
-        "A21030000I-D2100G-001",
-    ]
-    found_rids.update(candidate_rids)
+    
+    # 1. 透過健保署開放資料搜尋端點 (POST) 查詢「居家護理」與「呼吸」相關資料集
+    search_url = "https://info.nhi.gov.tw/api/iode0000s01/GetDatasetList"
+    for kw in ["居家護理", "呼吸照護", "特約醫事機構"]:
+        try:
+            resp = requests.post(search_url, json={"Keyword": kw, "PageSize": 50, "PageIndex": 1}, timeout=15)
+            if resp.status_code == 200:
+                matches = re.findall(r"A21030000I-[A-Z0-9]{6}-\d{3}", resp.text)
+                found_rids.update(matches)
+        except Exception:
+            pass
 
-    # 嘗試從開放資料目錄 API 動態擷取所有標題含「居家護理」或「呼吸照護」的 rId
-    try:
-        catalog_url = "https://info.nhi.gov.tw/api/iode0000s01/DatasetList"
-        resp = requests.get(catalog_url, timeout=20)
-        if resp.status_code == 200:
-            text = resp.text
-            matches = re.findall(r"A21030000I-[A-Z0-9]{6}-\d{3}", text)
-            for m in matches:
-                if m.startswith("A21030000I-D2"):
-                    found_rids.add(m)
-    except Exception as e:
-        print(f"目錄查詢略過: {e}")
+    # 2. 系統化掃描特約機構分類區間 (D21002 ~ D21015, D20001 ~ D20015)
+    for prefix in ["D2100", "D2000"]:
+        for suffix in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"]:
+            found_rids.add(f"A21030000I-{prefix}{suffix}-001")
 
     dfs = []
     for rid in sorted(found_rids):
         if rid == "A21030000I-D2000H-001":
             continue
-        try:
-            df = fetch_nhi_csv(rid)
-            if not df.empty:
-                sample_text = " ".join(df.iloc[:30].fillna("").astype(str).values.flatten())
-                if "居家護理" in sample_text or "呼吸照護" in sample_text:
-                    print(f"成功匹配到居護/呼吸照護資料集：{rid}（共 {len(df)} 筆）")
-                    dfs.append(df)
-        except Exception:
+        df = fetch_nhi_csv(rid)
+        if df.empty:
             continue
+        # 檢查前 100 筆資料或欄位內容是否包含「居家護理」或機構代碼「74」開頭
+        sample_text = " ".join(df.iloc[:100].fillna("").astype(str).values.flatten())
+        code_col = next((c for c in df.columns if "代碼" in c), None)
+        has_74_code = False
+        if code_col:
+            has_74_code = df[code_col].dropna().astype(str).str.startswith("74").any()
+
+        if "居家護理" in sample_text or "呼吸照護" in sample_text or has_74_code:
+            print(f"✅ 成功找到居護/呼吸照護資料集：{rid}（共 {len(df)} 筆）")
+            dfs.append(df)
 
     return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
@@ -131,7 +126,7 @@ def main():
     df_hbmc = fetch_nhi_csv("A21030000I-D2000H-001")
     df_hbmc["is_main"] = df_hbmc["主責機構註記"].astype(str).str.strip() == "V"
 
-    print("2. 自動偵測並下載健保署特約居家護理所／呼吸照護所名冊...")
+    print("2. 掃描並下載健保署特約居家護理所／呼吸照護所名冊...")
     df_nursing = discover_nursing_datasets()
 
     coord_cache = load_existing_cache()
@@ -139,7 +134,7 @@ def main():
     seen_codes = set()
     new_geocoded_count = 0
 
-    # 處理 2,944 家醫院與診所
+    # 先處理 2,944 家醫院與診所
     df_sorted = df_hbmc.sort_values(by=["is_main", "醫事機構地址"], ascending=[False, True])
     for code, group in df_sorted.groupby("醫事機構代碼", sort=False):
         code_str = str(code).strip()
@@ -183,7 +178,7 @@ def main():
                 "services": services
             })
 
-    # 合併所有自動偵測到的居家護理所與呼吸照護所（含青禾、如己、好康等）
+    # 合併居家護理所與呼吸照護所（含青禾、如己、好康等）
     if not df_nursing.empty:
         code_col = next((c for c in df_nursing.columns if "代碼" in c), None)
         name_col = next((c for c in df_nursing.columns if "名稱" in c), None)
