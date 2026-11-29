@@ -233,4 +233,21 @@ def main():
                     results.append({
                         "id": len(results) + 1,
                         "name": name,
-                        "team": "健保特約居家護理所 / 呼吸照護
+                        "team": "健保特約居家護理所 / 呼吸照護所",
+                        "phone": phone,
+                        "city": city_m.group(1) if city_m else "",
+                        "district": city_m.group(2) if city_m else "",
+                        "address": raw_addr,
+                        "lat": lat,
+                        "lng": lng,
+                        "isPrimary": False,
+                        "active3Months": True,
+                        "services": services
+                    })
+
+    with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
+    print(f"更新完成！總計收錄 {len(results)} 筆（新增定位 {new_geocoded_count} 筆）")
+
+if __name__ == "__main__":
+    main()
